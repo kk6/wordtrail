@@ -29,5 +29,6 @@ Preconditions:
 ## Gotchas
 
 - `typeInPanel` は打ち終わりにページのタブを前に出す。パネルのタブが裏に回ると、入力欄からフォーカスが外れて `change` が起きるので、欄にとどまる確認では `{ leave: false }` でパネルを前に置いたままにする。
+- このジャーニーは、ほかの `verify.mjs` と同時に動かさない。別の Chrome が前面に出ると、入力欄からフォーカスが外れて引き直しが起き、`relookup-not-while-typing` が不合格になることがある。同時に動かして落ちたら、単独で動かし直して判断する。
 - `slowPanelNetwork` は CDP の `Network.emulateNetworkConditions` で、パネルのページの通信だけを遅くする。終わったら `slowPanelNetwork(0)` で戻す。
 - 引き直しで、これまでの文脈の欄は空になる。新規の語から始めるこのジャーニーでは、もともと空なので確かめていない。
